@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { copy, projects, filterProjects, correctLayout } from '../src/content.mjs';
+
+test('Arabic and English cover the same interface, without empty translations', () => {
+  assert.deepEqual(Object.keys(copy.en).sort(), Object.keys(copy.ar).sort());
+  for (const locale of ['en', 'ar']) for (const value of Object.values(copy[locale])) assert.ok(typeof value === 'string' && value.trim());
+});
+test('filters preserve projects and match all relevant disciplines', () => {
+  assert.equal(filterProjects('all').length, 5);
+  assert.deepEqual(filterProjects('backend').map(p => p.id), ['employee']);
+  assert.deepEqual(filterProjects('client').map(p => p.id), ['aldar', 'course']);
+  assert.equal(filterProjects('flutter').length, 4);
+  assert.deepEqual(filterProjects('unknown'), []);
+});
+test('project content and public destinations are complete in both languages', () => {
+  assert.equal(new Set(projects.map(p => p.id)).size, projects.length);
+  for (const p of projects) {
+    assert.ok(p.tech.length > 0);
+    if (p.url) assert.equal(new URL(p.url).protocol, 'https:');
+    for (const locale of ['en', 'ar']) {
+      assert.ok(p[locale].title && p[locale].description && p[locale].role);
+      assert.equal(p[locale].highlights.length, 3);
+    }
+  }
+});
+test('Sahh illustration corrects the documented example and preserves unrelated input', () => {
+  assert.equal(correctLayout('hgsghl ugd;l'), 'السلام عليكم');
+  assert.equal(correctLayout('12345 😀'), '12345 😀');
+  assert.equal(correctLayout(''), '');
+});
