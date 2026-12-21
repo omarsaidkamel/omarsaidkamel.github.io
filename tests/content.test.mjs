@@ -24,6 +24,18 @@ test('client case studies keep private systems and installers unpublished', () =
   assert.ok(aldar.media.every(item => !item.file.includes('aldar-dashboard.png')));
   assert.ok(aldar.en.mediaNote && aldar.ar.mediaNote);
 });
+test('CMS keeps its existing identity, includes real-screen media and omits institution branding', () => {
+  const course=projects.find(p=>p.id==='course');
+  assert.equal(projects.filter(p=>p.id==='course').length,1);
+  assert.equal(course.url,'https://github.com/omarsaidkamel/Course_spaces');
+  assert.equal(course.media.length,4);
+  assert.ok(course.tech.includes('GetX'));
+  assert.equal(copy.en.teachingOrg,'Higher Education');
+  assert.equal(copy.ar.teachingOrg,'التعليم العالي');
+  for(const locale of ['en','ar']){
+    assert.ok(course[locale].mediaNote);
+  }
+});
 test('project content and public destinations are complete in both languages', () => {
   assert.equal(new Set(projects.map(p => p.id)).size, projects.length);
   for (const p of projects) {

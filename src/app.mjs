@@ -34,7 +34,7 @@ function openProject(id, trigger) {
   dialogContent.append(head);
   if(project.media) {
     const figure=element('figure',project.id==='step-by-step'?'case-media case-media-mobile':'case-media');
-    for(const media of project.media) image(figure,media.file,media[locale],'case-cover');
+    for(const media of (id==='course'?project.media.slice(0,1):project.media)) image(figure,media.file,media[locale],'case-cover');
     figure.append(element('figcaption','',p.mediaNote));dialogContent.append(figure);
   }
   if(id==='wamda') image(dialogContent,'wamda-feature.png','Wamda — Think Faster. Calculate Smarter.','dialog-cover');
@@ -49,6 +49,15 @@ function openProject(id, trigger) {
     const resultLabel=element('span','eyebrow',t.demoResult);const result=element('output','demo-output',correctLayout(input.value));result.htmlFor='layout-input';result.dir='auto';result.setAttribute('aria-live','polite');
     input.addEventListener('input',()=>result.textContent=correctLayout(input.value));
     demo.append(label,input,hint,resultLabel,result);body.append(demo);
+  }
+  if(id==='course') {
+    body.append(element('h3','eyebrow',t.gallery));
+    const gallery=element('div','desktop-gallery');
+    for(const media of project.media.slice(1)) {
+      const figure=element('figure');const link=element('a');link.href=base+'assets/'+media.file;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label',t.imageOpen+': '+media[locale]);
+      image(link,media.file,media[locale]);figure.append(link,element('figcaption','',media[locale]));gallery.append(figure);
+    }
+    body.append(gallery);
   }
   if(id==='wamda') {
     body.append(element('h3','eyebrow',t.gallery));const gallery=element('div','screenshot-gallery');
