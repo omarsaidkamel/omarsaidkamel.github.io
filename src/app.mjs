@@ -32,7 +32,11 @@ function openProject(id, trigger) {
   head.append(element('p','eyebrow',t[project.label]));
   const title=element('h2','',p.title); title.id='dialog-title'; head.append(title,element('p','dialog-subtitle',p.subtitle));
   dialogContent.append(head);
-  if(id==='aldar') image(dialogContent,'aldar-dashboard.png',p.title+' — '+t.documents,'dialog-cover');
+  if(project.media) {
+    const figure=element('figure',project.id==='step-by-step'?'case-media case-media-mobile':'case-media');
+    for(const media of project.media) image(figure,media.file,media[locale],'case-cover');
+    figure.append(element('figcaption','',p.mediaNote));dialogContent.append(figure);
+  }
   if(id==='wamda') image(dialogContent,'wamda-feature.png','Wamda — Think Faster. Calculate Smarter.','dialog-cover');
   const body=element('div','dialog-body');body.append(element('p','dialog-description',p.description));
   body.append(element('h3','eyebrow',t.role),element('p','',p.role),element('h3','eyebrow',t.highlights));
@@ -55,7 +59,7 @@ function openProject(id, trigger) {
   if(id==='wamda') addLink(actions,t.visit,project.url);
   else if(id==='sahh') {addLink(actions,t.download,project.url+'/releases/latest');addLink(actions,t.source,project.url,'button secondary');}
   else if(project.url) addLink(actions,t.source,project.url);
-  else {body.append(element('p','private-note',t.noPublicDemo));addLink(actions,t.getInTouch,'mailto:osk09876@gmail.com?subject='+encodeURIComponent(locale==='ar'?'مشروع نظام إدارة مستندات':'Document management project'));}
+  else {body.append(element('p','private-note',t.noPublicDemo));addLink(actions,t.getInTouch,'mailto:osk09876@gmail.com?subject='+encodeURIComponent(p.title+' — '+t.getInTouch));}
   body.append(actions);dialogContent.append(body);dialog.showModal();document.body.classList.add('dialog-open');dialog.scrollTop=0;dialog.querySelector('.dialog-close').focus();
 }
 document.querySelectorAll('[data-open-project]').forEach(button=>button.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();openProject(button.dataset.openProject,button);}));

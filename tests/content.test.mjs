@@ -7,11 +7,22 @@ test('Arabic and English cover the same interface, without empty translations', 
   for (const locale of ['en', 'ar']) for (const value of Object.values(copy[locale])) assert.ok(typeof value === 'string' && value.trim());
 });
 test('filters preserve projects and match all relevant disciplines', () => {
-  assert.equal(filterProjects('all').length, 5);
+  assert.equal(filterProjects('all').length, 6);
   assert.deepEqual(filterProjects('backend').map(p => p.id), ['employee']);
-  assert.deepEqual(filterProjects('client').map(p => p.id), ['aldar', 'course']);
+  assert.deepEqual(filterProjects('client').map(p => p.id), ['aldar', 'step-by-step', 'course']);
+  assert.deepEqual(filterProjects('android').map(p => p.id), ['step-by-step']);
   assert.equal(filterProjects('flutter').length, 4);
   assert.deepEqual(filterProjects('unknown'), []);
+});
+test('client case studies keep private systems and installers unpublished', () => {
+  const step = projects.find(p => p.id === 'step-by-step');
+  const aldar = projects.find(p => p.id === 'aldar');
+  assert.equal(step.url, null);
+  assert.equal(aldar.url, null);
+  assert.ok(step.tech.includes('Java'));
+  assert.ok(!step.categories.includes('flutter'));
+  assert.ok(aldar.media.every(item => !item.file.includes('aldar-dashboard.png')));
+  assert.ok(aldar.en.mediaNote && aldar.ar.mediaNote);
 });
 test('project content and public destinations are complete in both languages', () => {
   assert.equal(new Set(projects.map(p => p.id)).size, projects.length);

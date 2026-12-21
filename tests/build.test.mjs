@@ -25,13 +25,23 @@ test('project destinations and case studies are present without JavaScript',asyn
  for(const locale of ['en','ar']){
   const prefix=locale==='ar'?'ar/':'';
   const home=await readFile('dist/'+prefix+'index.html','utf8');
-  for(const id of ['aldar','wamda','sahh','employee','course']){
+  for(const id of ['aldar','step-by-step','wamda','sahh','employee','course']){
    assert.ok(home.includes('href="./projects/'+id+'/"'));
    const page=await readFile('dist/'+prefix+'projects/'+id+'/index.html','utf8');
    assert.ok(page.includes('PROJECT HIGHLIGHTS')||page.includes('أبرز خصائص المشروع'));
    if(id==='wamda')assert.ok(page.includes('https://play.google.com/store/apps/details?id=com.omarsaidkamel.wamda'));
   }
  }
+});
+test('public output excludes installers, production URL and replaced client screenshot',async()=>{
+ const files=await readdir('dist',{recursive:true});
+ assert.ok(!files.some(f=>/\.apk$|PROJECT\.md|PROMPT-TO-PASTE|aldar-dashboard\.png/i.test(f)));
+ for(const file of files.filter(f=>/\.(html|mjs|xml)$/.test(f))){
+  const text=await readFile('dist/'+file,'utf8');
+  assert.ok(!/mytemp\.website|admin_omar|\.apk(?:["'\s<]|$)/i.test(text),file);
+ }
+ const sitemap=await readFile('dist/sitemap.xml','utf8');
+ assert.ok(sitemap.includes('/ar/projects/step-by-step/'));
 });
 test('social preview and Pages support files are included',async()=>{
  for(const file of ['assets/social-preview.png','.nojekyll','robots.txt','sitemap.xml','404.html']) assert.ok(await stat('dist/'+file));
