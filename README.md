@@ -29,7 +29,7 @@ The build generates `dist/`. The repository root contains the published output, 
 
 Edit `src/content.mjs` for project data and translations; `build.mjs` for structure; `src/style.css` for design; and `src/app.mjs` for interactions. Both languages are generated from the same project records.
 
-The portrait is from Omar's GitHub profile. Al Dar DMS imagery was provided by Omar; Wamda screenshots and artwork came from his own project marketing assets. Other project visuals are explicitly labeled illustrations, not application screenshots. Client source and private records are not included.
+The portrait is based on Omar's GitHub photo, edited with image_gen for charcoal-background, chest-up framing. Al Dar uses a privacy-edited interface preview. CMS screenshots show the local Flutter interface with synthetic data; Step by Step images came from Omar's supplied project kit. Wamda screenshots and artwork came from his own marketing assets. Remaining illustrations are labeled. Private client records are excluded.
 
 Space Grotesk and Noto Sans Arabic are bundled under their SIL Open Font Licenses in `assets/`. Project images, the portrait, and personal content are not licensed for reuse by this repository.
 
@@ -37,4 +37,4 @@ Visual research: [Brittany Chiang's portfolio](https://brittanychiang.com/) and 
 
 ## Verification
 
-Build, seven Node checks, local desktop and Arabic 320/390px layouts, filters, dialog Escape/focus return, Sahh example, and ambient-motion pause were checked during implementation. External platforms control their own linked content.
+Build, ten Node checks, local desktop and Arabic 320/390px layouts, filters, dialog Escape/focus return, Sahh example, and ambient-motion pause were checked during implementation. External platforms control their own linked content.
