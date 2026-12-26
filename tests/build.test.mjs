@@ -25,7 +25,7 @@ test('project destinations and case studies are present without JavaScript',asyn
  for(const locale of ['en','ar']){
   const prefix=locale==='ar'?'ar/':'';
   const home=await readFile('dist/'+prefix+'index.html','utf8');
-  for(const id of ['aldar','step-by-step','wamda','sahh','employee','course']){
+  for(const id of ['aldar','step-by-step','salayt','wamda','sahh','employee','course']){
    assert.ok(home.includes('href="./projects/'+id+'/"'));
    const page=await readFile('dist/'+prefix+'projects/'+id+'/index.html','utf8');
    assert.ok(page.includes('PROJECT HIGHLIGHTS')||page.includes('أبرز خصائص المشروع'));

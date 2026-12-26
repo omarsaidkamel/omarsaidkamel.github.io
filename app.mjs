@@ -33,7 +33,7 @@ function openProject(id, trigger) {
   const title=element('h2','',p.title); title.id='dialog-title'; head.append(title,element('p','dialog-subtitle',p.subtitle));
   dialogContent.append(head);
   if(project.media) {
-    const figure=element('figure',project.id==='step-by-step'?'case-media case-media-mobile':'case-media');
+    const figure=element('figure',['step-by-step','salayt'].includes(project.id)?'case-media case-media-mobile':'case-media');
     for(const media of (id==='course'?project.media.slice(0,1):project.media)) image(figure,media.file,media[locale],'case-cover');
     figure.append(element('figcaption','',p.mediaNote));dialogContent.append(figure);
   }
@@ -65,7 +65,7 @@ function openProject(id, trigger) {
     body.append(gallery);
   }
   const actions=element('div','dialog-actions');
-  if(id==='wamda') addLink(actions,t.visit,project.url);
+  if(project.label==='publishedLabel') addLink(actions,t.visit,project.url);
   else if(id==='sahh') {addLink(actions,t.download,project.url+'/releases/latest');addLink(actions,t.source,project.url,'button secondary');}
   else if(project.url) addLink(actions,t.source,project.url);
   else {body.append(element('p','private-note',t.noPublicDemo));addLink(actions,t.getInTouch,'mailto:osk09876@gmail.com?subject='+encodeURIComponent(p.title+' — '+t.getInTouch));}
