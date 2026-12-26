@@ -26,7 +26,7 @@ export const copy = {
     email:'Email me', copyEmail:'Copy email address', copied:'Email address copied', copyFallback:'Copy isn’t available. Please use the email link.', linkedin:'Connect on LinkedIn', cvJava:'Java Backend CV', cvFlutter:'Flutter CV',
     footer:'Designed with care. Built by Omar.', top:'Back to top', close:'Close project details', role:'MY CONTRIBUTION', highlights:'PROJECT HIGHLIGHTS', stack:'TECHNOLOGIES',
     gallery:'Application screenshots', demoLabel:'Try the keyboard-layout example', demoHint:'Type English keyboard characters as if your keyboard were set to Arabic. This small illustration runs locally in your browser.', demoResult:'Corrected text', demoInput:'Text typed with the wrong keyboard layout', reset:'Reset example',
-    pauseMotion:'Pause motion', resumeMotion:'Resume motion', noPublicDemo:'A client project, presented as a case study.', getInTouch:'Discuss a similar project', documents:'Documents', reviews:'Review & approve', archive:'Digital archive', courseForm:'Course specification', courseOutcome:'Learning outcomes', courseTeaching:'Teaching & assessment', courseExport:'Arabic / English PDF',
+    pauseMotion:'Pause motion', resumeMotion:'Resume motion', noPublicDemo:'A client project, presented as a case study.', previewLabel:'PROJECT PREVIEW', noPublicPreview:'Project preview without a public demo.', getInTouch:'Discuss a similar project', documents:'Documents', reviews:'Review & approve', archive:'Digital archive', courseForm:'Course specification', courseOutcome:'Learning outcomes', courseTeaching:'Teaching & assessment', courseExport:'Arabic / English PDF',
     notFound:'This page took a wrong turn.', home:'Return to the portfolio', imageOpen:'Enlarge project image'
   },
   ar: {
@@ -56,7 +56,7 @@ export const copy = {
     email:'راسلني بالبريد', copyEmail:'انسخ البريد الإلكتروني', copied:'تم نسخ البريد الإلكتروني', copyFallback:'النسخ غير متاح. استخدم رابط البريد الإلكتروني.', linkedin:'تواصل على LinkedIn', cvJava:'سيرة Java Backend', cvFlutter:'سيرة Flutter',
     footer:'صُمّم بعناية. طوّره عمر.', top:'عد إلى البداية', close:'أغلق تفاصيل المشروع', role:'دوري في المشروع', highlights:'أبرز خصائص المشروع', stack:'التقنيات المستخدمة',
     gallery:'صور من التطبيق', demoLabel:'جرّب مثال تصحيح تخطيط الكيبورد', demoHint:'اكتب بالحروف الإنجليزية وكأن لوحة المفاتيح عربية. هذا المثال التوضيحي يعمل محليًا في متصفحك.', demoResult:'النص المصحّح', demoInput:'نص مكتوب بتخطيط لوحة المفاتيح الخطأ', reset:'أعد المثال',
-    pauseMotion:'أوقف الحركة', resumeMotion:'شغّل الحركة', noPublicDemo:'مشروع لعميل، معروض كدراسة حالة.', getInTouch:'نتكلم عن مشروع مشابه', documents:'المستندات', reviews:'المراجعة والاعتماد', archive:'الأرشيف الرقمي', courseForm:'توصيف المقرر', courseOutcome:'مخرجات التعلّم', courseTeaching:'التدريس والتقييم', courseExport:'ملف PDF عربي / إنجليزي',
+    pauseMotion:'أوقف الحركة', resumeMotion:'شغّل الحركة', noPublicDemo:'مشروع لعميل، معروض كدراسة حالة.', previewLabel:'عرض مشروع', noPublicPreview:'عرض للمشروع بدون نسخة تجريبية عامة.', getInTouch:'نتكلم عن مشروع مشابه', documents:'المستندات', reviews:'المراجعة والاعتماد', archive:'الأرشيف الرقمي', courseForm:'توصيف المقرر', courseOutcome:'مخرجات التعلّم', courseTeaching:'التدريس والتقييم', courseExport:'ملف PDF عربي / إنجليزي',
     notFound:'يبدو أنك وصلت إلى صفحة غير موجودة.', home:'عد إلى الموقع', imageOpen:'كبّر صورة المشروع'
   }
 };

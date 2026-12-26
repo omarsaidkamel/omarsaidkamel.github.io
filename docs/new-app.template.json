@@ -1,0 +1,45 @@
+{
+  "id": "my-new-app",
+  "status": "published",
+  "mediaLayout": "mobile",
+  "categories": ["flutter", "android"],
+  "tech": ["Flutter", "Dart"],
+  "url": "https://play.google.com/store/apps/details?id=com.example.myapp",
+  "privacyChecked": false,
+  "screenshots": [
+    {
+      "path": "./screen-1.png",
+      "en": "The application's home screen",
+      "ar": "الشاشة الرئيسية للتطبيق"
+    },
+    {
+      "path": "./screen-2.png",
+      "en": "The application's main feature",
+      "ar": "الميزة الأساسية في التطبيق"
+    }
+  ],
+  "en": {
+    "title": "My New App",
+    "subtitle": "A short line about its value.",
+    "description": "Describe who the app helps and the problem it solves.",
+    "role": "Explain what you personally designed and built.",
+    "highlights": [
+      "First verified feature or result.",
+      "Second verified feature or result.",
+      "Third verified feature or result."
+    ],
+    "mediaNote": "Screenshots supplied by the developer; private data removed."
+  },
+  "ar": {
+    "title": "تطبيقي الجديد",
+    "subtitle": "سطر قصير يوضح فائدة التطبيق.",
+    "description": "اشرح التطبيق بيساعد مين وبيحل مشكلة إيه.",
+    "role": "اكتب أنت صممت وطورت إيه بنفسك.",
+    "highlights": [
+      "الميزة الأولى المؤكدة في التطبيق.",
+      "الميزة الثانية المؤكدة في التطبيق.",
+      "الميزة الثالثة المؤكدة في التطبيق."
+    ],
+    "mediaNote": "صور من المطور بعد إزالة أي بيانات خاصة."
+  }
+}

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,stat,readdir} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
+import {projects} from '../src/content.mjs';
 
 test('all static languages and case studies have valid local assets, anchor destinations and unique IDs',async()=>{
  const files=(await readdir('dist',{recursive:true})).filter(f=>f.endsWith('.html')&&f!=='404.html').map(f=>'dist/'+f);
@@ -25,7 +26,7 @@ test('project destinations and case studies are present without JavaScript',asyn
  for(const locale of ['en','ar']){
   const prefix=locale==='ar'?'ar/':'';
   const home=await readFile('dist/'+prefix+'index.html','utf8');
-  for(const id of ['aldar','step-by-step','salayt','wamda','sahh','employee','course']){
+  for(const id of projects.map(p=>p.id)){
    assert.ok(home.includes('href="./projects/'+id+'/"'));
    const page=await readFile('dist/'+prefix+'projects/'+id+'/index.html','utf8');
    assert.ok(page.includes('PROJECT HIGHLIGHTS')||page.includes('أبرز خصائص المشروع'));
