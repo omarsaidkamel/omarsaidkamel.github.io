@@ -31,7 +31,7 @@ To add a new application with your own screenshots, follow the [Arabic step-by-s
 
 Edit `src/content.mjs` for project data and translations; `build.mjs` for structure; `src/style.css` for design; and `src/app.mjs` for interactions. Both languages are generated from the same project records.
 
-The portrait is based on Omar's GitHub photo, edited with image_gen for charcoal-background, chest-up framing. Al Dar uses a privacy-edited interface preview. CMS screenshots show the local Flutter interface with synthetic data; Step by Step images came from Omar's supplied project kit. Wamda screenshots and artwork came from his own marketing assets. Remaining illustrations are labeled. Private client records are excluded.
+The portrait is based on Omar's GitHub photo, edited with image_gen for charcoal-background, chest-up framing. Al Dar uses a privacy-edited interface preview. CMS screenshots show the local Flutter interface with synthetic data; Step by Step images came from Omar's supplied project kit. Al-Agra and Wamda screenshots came from their own Google Play marketing assets. Remaining illustrations are labeled. Private client records are excluded.
 
 Space Grotesk and Noto Sans Arabic are bundled under their SIL Open Font Licenses in `assets/`. Project images, the portrait, and personal content are not licensed for reuse by this repository.
 

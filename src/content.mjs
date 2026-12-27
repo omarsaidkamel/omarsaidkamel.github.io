@@ -62,6 +62,70 @@ export const copy = {
 };
 
 export const projects = [
+  {
+    "id": "alagra",
+    "categories": [
+      "flutter",
+      "android"
+    ],
+    "tech": [
+      "Flutter",
+      "Dart",
+      "Three.js",
+      "WebView",
+      "Offline"
+    ],
+    "label": "publishedLabel",
+    "url": "https://play.google.com/store/apps/details?id=com.alagra.microbus",
+    "mediaLayout": "desktop",
+    "media": [
+      {
+        "file": "alagra-screen-1.png",
+        "width": 960,
+        "height": 540,
+        "en": "Fare calculation and change handover inside the Egyptian microbus",
+        "ar": "حساب الأجرة وتسليم الفكة داخل الميكروباص المصري"
+      },
+      {
+        "file": "alagra-screen-2.png",
+        "width": 960,
+        "height": 540,
+        "en": "Passengers boarding the microbus in the 3D Egyptian street scene",
+        "ar": "ركوب الركاب الميكروباص في مشهد شارع مصري ثلاثي الأبعاد"
+      },
+      {
+        "file": "alagra-screen-3.png",
+        "width": 960,
+        "height": 540,
+        "en": "Arabic home screen with campaign and endless ride options",
+        "ar": "الواجهة الرئيسية العربية مع المراحل والمشوار اللانهائي"
+      }
+    ],
+    "en": {
+      "title": "Al-Agra",
+      "subtitle": "Collect the fares. Count the change. Keep the ride moving.",
+      "description": "An Arabic-first educational Android game set in an Egyptian microbus. Players collect passengers' fares, calculate group payments and change, and progress through 200 missions across eight routes. It works offline, with an endless ride and a local practice coach.",
+      "role": "Built the Flutter game, its fare and progression systems, local progress storage, and the integrated 3D microbus scene and Arabic interface.",
+      "mediaNote": "Original Google Play screenshots from the released game. The screens show in-game characters and sample progress, with no personal user data.",
+      "highlights": [
+        "200 missions across eight routes, plus a separate endless ride mode.",
+        "Interactive fare and change challenges with Egyptian audio and a 3D microbus scene.",
+        "Offline play with locally saved progress and practice focused on arithmetic skills."
+      ]
+    },
+    "ar": {
+      "title": "الأجرة",
+      "subtitle": "لمّ الأجرة، احسب الباقي، وخلّي المشوار مكمل.",
+      "description": "لعبة Android تعليمية بواجهة عربية داخل ميكروباص مصري. يجمع اللاعب أجرة الركاب، ويحسب دفعات المجموعات والفكة، ويتقدم في ٢٠٠ مرحلة على ثمانية خطوط. تعمل دون إنترنت، وتضم مشوارًا لا نهائيًا وتدريبًا محليًا على الحساب.",
+      "role": "تطوير اللعبة باستخدام Flutter، وبناء منطق الأجرة والتقدم والحفظ المحلي، ودمج مشهد الميكروباص ثلاثي الأبعاد والواجهة العربية.",
+      "mediaNote": "لقطات Google Play الأصلية من اللعبة المنشورة. تعرض شخصيات اللعبة وتقدمًا توضيحيًا دون بيانات شخصية لمستخدمين.",
+      "highlights": [
+        "٢٠٠ مرحلة على ثمانية خطوط، بالإضافة إلى مشوار لا نهائي مستقل.",
+        "تحديات تفاعلية لحساب الأجرة والفكة مع صوتيات مصرية ومشهد ميكروباص ثلاثي الأبعاد.",
+        "لعب دون إنترنت مع حفظ التقدم محليًا وتدريب موجه لمهارات الحساب."
+      ]
+    }
+  },
   {id:'aldar', categories:['client','flutter'], tech:['Flutter','PHP','SQL'], label:'clientLabel', url:null,
     media:[{file:'aldar-dashboard-private.png',width:1808,height:870,en:'Document-status dashboard with live records excluded',ar:'لوحة حالات المستندات مع استبعاد سجلات التشغيل'}],
     en:{title:'Al Dar DMS', subtitle:'From submission to a documented decision.', description:'An operational document management system for Al Dar Consultants. It connects engineering projects, file submissions, transmittals, review decisions, and searchable archiving in one Flutter interface.', role:'Developed the Flutter application and document workflows for Al Dar Consultants as a freelance developer.', highlights:['A filtered dashboard brings projects, files, transmittals, and review states into one workspace.','Transmittal workflows organize submissions and follow-up decisions, including approval, rejection, and revision.','Role-based access, searchable records, and reporting support day-to-day engineering operations.'],mediaNote:'Privacy-edited interface capture. Live records, account details and operational totals are excluded; zero values reflect a privacy filter, not system usage.'},
