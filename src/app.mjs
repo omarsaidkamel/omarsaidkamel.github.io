@@ -32,13 +32,21 @@ function openProject(id, trigger) {
   head.append(element('p','eyebrow',t[project.label]));
   const title=element('h2','',p.title); title.id='dialog-title'; head.append(title,element('p','dialog-subtitle',p.subtitle));
   dialogContent.append(head);
-  if(project.media) {
+  if(project.artwork) {
+    image(dialogContent,project.artwork.file,project.artwork[locale],'dialog-cover');
+  } else if(project.media) {
     const figure=element('figure',['step-by-step','salayt'].includes(project.id)||project.mediaLayout==='mobile'?'case-media case-media-mobile':'case-media');
     for(const media of (id==='course'?project.media.slice(0,1):project.media)) image(figure,media.file,media[locale],'case-cover');
     figure.append(element('figcaption','',p.mediaNote));dialogContent.append(figure);
   }
   if(id==='wamda') image(dialogContent,'wamda-feature.png','Wamda — Think Faster. Calculate Smarter.','dialog-cover');
   const body=element('div','dialog-body');body.append(element('p','dialog-description',p.description));
+  if(project.artwork) {
+    const featureActions=element('div','dialog-actions');
+    addLink(featureActions,t.visit,project.url);
+    addLink(featureActions,t.gallery,'./projects/'+id+'/#feature-gallery-title','button secondary');
+    body.append(featureActions);
+  }
   body.append(element('h3','eyebrow',t.role),element('p','',p.role),element('h3','eyebrow',t.highlights));
   const ul=element('ul','highlight-list');for(const text of p.highlights) ul.append(element('li','',text));body.append(ul);
   body.append(element('h3','eyebrow',t.stack));const tech=element('div','tech-list');for(const text of project.tech) tech.append(element('span','',text));body.append(tech);
@@ -65,7 +73,8 @@ function openProject(id, trigger) {
     body.append(gallery);
   }
   const actions=element('div','dialog-actions');
-  if(project.label==='publishedLabel') addLink(actions,t.visit,project.url);
+  if(project.artwork) addLink(actions,t.details,'./projects/'+id+'/','button secondary');
+  else if(project.label==='publishedLabel') addLink(actions,t.visit,project.url);
   else if(id==='sahh') {addLink(actions,t.download,project.url+'/releases/latest');addLink(actions,t.source,project.url,'button secondary');}
   else if(project.url) addLink(actions,t.source,project.url);
   else {body.append(element('p','private-note',project.label==='previewLabel'?t.noPublicPreview:t.noPublicDemo));addLink(actions,t.getInTouch,'mailto:osk09876@gmail.com?subject='+encodeURIComponent(p.title+' — '+t.getInTouch));}

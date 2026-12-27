@@ -77,7 +77,13 @@ export const projects = [
     ],
     "label": "publishedLabel",
     "url": "https://play.google.com/store/apps/details?id=com.alagra.microbus",
-    "mediaLayout": "desktop",
+    "artwork": {
+      "file": "alagra-feature.jpg",
+      "width": 1024,
+      "height": 500,
+      "en": "Al-Agra cover artwork with an Egyptian microbus",
+      "ar": "غلاف لعبة الأجرة، ويظهر فيه ميكروباص في شارع مصري"
+    },
     "media": [
       {
         "file": "alagra-screen-1.png",
