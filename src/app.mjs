@@ -121,3 +121,16 @@ if('IntersectionObserver' in window){
 let ticking=false;
 function updateScroll(){const max=document.documentElement.scrollHeight-innerHeight;document.querySelector('.scroll-progress').style.transform=`scaleX(${max>0?scrollY/max:0})`;document.querySelector('.site-header').classList.toggle('scrolled',scrollY>40);ticking=false;}
 addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true;}},{passive:true});updateScroll();
+
+const resumes = document.querySelector('.resumes');
+if (resumes) {
+  document.addEventListener('click', event => {
+    if (!resumes.contains(event.target) || event.target.closest('a')) resumes.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && resumes.open) {
+      resumes.open = false;
+      resumes.querySelector('summary').focus();
+    }
+  });
+}
